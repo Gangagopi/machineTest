@@ -1,0 +1,54 @@
+<div class="header">
+  <div class="logo">DigiCoupon Market</div>
+  <div class="actions">
+    <div class="cart-icon">
+      🛒 <span class="badge">{{ cartCount }}</span>
+    </div>
+    <a href="/login" class="login-link">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sidebar">
+    <h3>Filters</h3>
+    <div class="filter-group">
+      <label>Search Products</label>
+      <input type="text" [(ngModel)]="search" (keyup.enter)="onSearch()" placeholder="Search by name...">
+    </div>
+    <div class="filter-group">
+      <label>Category</label>
+      <select [(ngModel)]="category" (change)="onSearch()">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Home">Home & Garden</option>
+      </select>
+    </div>
+    <button class="btn-primary" (click)="onSearch()">Apply Filters</button>
+  </div>
+
+  <div class="main-content">
+    <div *ngIf="loading" class="loader">Loading products...</div>
+    <div *ngIf="!loading && products.length === 0" class="no-results">
+      No products found.
+    </div>
+    
+    <div class="product-grid" *ngIf="!loading && products.length > 0">
+      <div class="product-card" *ngFor="let product of products">
+        <div class="product-image">
+          <img [src]="product.images?.[0] || 'https://via.placeholder.com/300x200?text=No+Image'" alt="{{ product.name }}">
+          <div class="discount-badge" *ngIf="product.discountPrice">Sale</div>
+        </div>
+        <div class="product-info">
+          <h4>{{ product.name }}</h4>
+          <p class="category">{{ product.category || 'Uncategorized' }}</p>
+          <div class="price-row">
+            <span class="price">${{ product.price }}</span>
+            <span class="old-price" *ngIf="product.discountPrice">${{ product.discountPrice }}</span>
+          </div>
+          <button class="btn-secondary" (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
